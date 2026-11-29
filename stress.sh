@@ -1,4 +1,5 @@
 #!/bin/bash
+# libcoap multi-thread server stress. usage: B=<build dir> stress.sh SECONDS PORT [server args]
 B=${B:?set B to the cmake build dir containing coap-server and coap-client}
 T=${1:-120}; P=${2:-15683}; shift 2
 TSAN_OPTIONS="halt_on_error=0 exitcode=0 second_deadlock_stack=1" $B/coap-server -p $P -v 3 "$@" > server.$P.out 2> server.$P.err & SP=$!
